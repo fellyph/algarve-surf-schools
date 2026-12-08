@@ -8,6 +8,7 @@ import re
 import shutil
 import subprocess
 import sys
+import tempfile
 
 ANSI = re.compile(r"\x1b\[[0-9;]*m")
 COMMANDS = {"all": "verify", "proof": "verify:filters", "php": "test:php", "browser": "test:e2e"}
@@ -57,7 +58,9 @@ def run(stage, evidence, root=Path.cwd(), args=()):
     command = ["npm", "run", COMMANDS[stage]]
     if args:
         command.extend(["--", *args])
-    with (evidence / "check.log").open("w") as log:
+    # Playwright can terminate Playground before its process-exit cleanup runs.
+    with tempfile.TemporaryDirectory(prefix="directory-check-") as scratch, (evidence / "check.log").open("w") as log:
+        env["TMPDIR"] = scratch
         process = subprocess.Popen(command, cwd=root, env=env, stdout=subprocess.PIPE,
                                    stderr=subprocess.STDOUT, text=True, errors="replace")
         for line in process.stdout:
