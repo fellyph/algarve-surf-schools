@@ -3,7 +3,7 @@ name: End-to-end tests
 on:
   pull_request:
   push:
-    branches: [main]
+    branches: ['codex/hosted-filter-rehearsal']
   schedule:
     - cron: '17 7 * * *'
       timezone: Europe/Lisbon
@@ -48,7 +48,7 @@ jobs:
     needs: e2e
     if: >-
       ${{ failure() && needs.e2e.result == 'failure' && needs.e2e.outputs.signature != '' &&
-          github.ref == 'refs/heads/main' && github.event_name != 'pull_request' }}
+          github.ref == 'refs/heads/codex/hosted-filter-rehearsal' && github.event_name != 'pull_request' }}
     permissions:
       contents: write
       pull-requests: write

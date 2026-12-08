@@ -17,7 +17,7 @@ on:
         required: true
 
 concurrency:
-  group: directory-repair-${{ inputs.signature }}
+  group: rehearsal-directory-repair-${{ inputs.signature }}
   cancel-in-progress: false
 
 permissions:
@@ -29,7 +29,7 @@ env:
 
 jobs:
   reproduce:
-    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    if: github.ref == 'refs/heads/codex/hosted-filter-rehearsal' && github.event_name != 'pull_request'
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     permissions:
@@ -50,7 +50,7 @@ jobs:
           existing=$(bash scripts/repair/open-pr.sh)
           if [[ -n "$existing" ]]; then
             echo "Existing repair: $existing" >> "$GITHUB_STEP_SUMMARY"
-          elif [[ "$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)" == "$GITHUB_SHA" ]]; then
+          elif [[ "$(gh api "repos/$GITHUB_REPOSITORY/commits/codex%2Fhosted-filter-rehearsal" --jq .sha)" == "$GITHUB_SHA" ]]; then
             echo "run=true" >> "$GITHUB_OUTPUT"
           else
             echo "A newer main revision is available." >> "$GITHUB_STEP_SUMMARY"

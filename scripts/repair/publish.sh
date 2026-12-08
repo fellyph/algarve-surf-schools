@@ -7,7 +7,7 @@ python3 scripts/build.py
 git add -u
 test "$(git write-tree)" = "$VERIFIED_TREE"
 
-if [[ "$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)" != "$GITHUB_SHA" ]]; then
+if [[ "$(gh api "repos/$GITHUB_REPOSITORY/commits/codex%2Fhosted-filter-rehearsal" --jq .sha)" != "$GITHUB_SHA" ]]; then
   echo "Main advanced during verification. Skipping publication." >> "$GITHUB_STEP_SUMMARY"
   exit 0
 fi
@@ -63,5 +63,5 @@ if git ls-remote --exit-code origin "refs/heads/$REPAIR_BRANCH" >/dev/null; then
 else
   git push origin "HEAD:refs/heads/$REPAIR_BRANCH"
 fi
-gh pr create --draft --base main --head "$REPAIR_BRANCH" \
+gh pr create --draft --base codex/hosted-filter-rehearsal --head "$REPAIR_BRANCH" \
   --title "Repair directory $STAGE verification" --body-file "$body" >> "$GITHUB_STEP_SUMMARY"
