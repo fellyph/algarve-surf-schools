@@ -6,18 +6,18 @@ const surfLevels = ['Beginner', 'Intermediate', 'Advanced'];
 const levels = [initialState.level, ...surfLevels];
 
 const catalog = [
-  { name: 'Algarve Adventure', area: 'Aljezur', levels: ['Beginner', 'Intermediate', 'Advanced'] },
-  { name: 'Sagres Surf School', area: 'Sagres', levels: ['Beginner', 'Intermediate'] },
-  { name: 'Tiny Whale Surf School', area: 'Lagos', levels: ['Beginner', 'Intermediate', 'Advanced'] },
-  { name: 'Algarve Surf School', area: 'Carrapateira', levels: ['Beginner', 'Intermediate'] },
-  { name: 'Good Feeling Surf School', area: 'Raposeira', levels: ['Beginner', 'Intermediate', 'Advanced'] },
-  { name: 'Portimão Surf Clube', area: 'Portimão', levels: ['Beginner', 'Intermediate', 'Advanced'] },
+  { name: 'Algarve Adventure', area: 'Aljezur', level: 'Intermediate' },
+  { name: 'Sagres Surf School', area: 'Sagres', level: 'Beginner' },
+  { name: 'Tiny Whale Surf School', area: 'Lagos', level: 'Beginner' },
+  { name: 'Algarve Surf School', area: 'Carrapateira', level: 'Beginner' },
+  { name: 'Good Feeling Surf School', area: 'Raposeira', level: 'Advanced' },
+  { name: 'Portimão Surf Clube', area: 'Portimão', level: 'Intermediate' },
 ];
 
 function expectedSchools({ area, level }) {
   return catalog
     .filter((school) => (area === initialState.area || school.area === area)
-      && (level === initialState.level || school.levels.includes(level)))
+      && (level === initialState.level || school.level === level))
     .map((school) => school.name);
 }
 

@@ -53,5 +53,14 @@ test('filters and announces Greek results at a mobile viewport', async ({ page }
 
   await page.getByRole('link', { name: 'Δες σχολές για προχωρημένους' }).click();
   await expect(page).toHaveURL(/#schools$/);
-  await expect(status).toHaveText('4 σχολές');
+  await expect(status).toHaveText('1 σχολή');
+
+  const schools = page.getByRole('article').getByRole('heading', { level: 3 });
+  await expect(schools).toHaveText(['Good Feeling Surf School']);
+  await page.getByRole('button', { name: 'Μεσαίο επίπεδο' }).click();
+  await expect(status).toHaveText('2 σχολές');
+  await expect(schools).toHaveText(['Algarve Adventure', 'Portimão Surf Clube']);
+  await page.getByRole('button', { name: 'Αρχάριοι' }).click();
+  await expect(status).toHaveText('3 σχολές');
+  await expect(schools).toHaveText(['Sagres Surf School', 'Tiny Whale Surf School', 'Algarve Surf School']);
 });
