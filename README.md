@@ -10,8 +10,29 @@ Explore six surf schools across the Algarve. Filter by area and surf level, then
 
 - Edit the listings, lesson descriptions, and booking links in the [English homepage](content/home.html) and the [Greek homepage](content/home-el.html).
 - Edit the layout, filters, fonts, and photos in [the WordPress theme](theme/). Photo credits appear in the site footer. Font licenses are included alongside the font files.
-- Edit the Greek navigation, filter, and footer strings in the [theme translations](theme/languages/el.l10n.php).
 - The [English Blueprint](blueprint.json) and the [Greek Blueprint](blueprint-el.json) install the shared theme and create the homepage. You can also edit the page in the block editor in your own Playground session.
+
+## Update theme translations
+
+Use WP-CLI 2.12 or later from the repository root. After you change theme strings, refresh the translation template and merge it into the Greek catalog.
+
+```sh
+wp i18n make-pot theme theme/languages/algarve-surf-schools.pot \
+  --headers='{"POT-Creation-Date":"","Report-Msgid-Bugs-To":"https://github.com/fellyph/algarve-surf-schools/issues"}' \
+  --file-comment='Translation template for Algarve Surf Schools.'
+wp i18n update-po theme/languages/algarve-surf-schools.pot theme/languages/el.po
+```
+
+Translate the strings in the [Greek catalog](theme/languages/el.po). Keep the format placeholders in each translation. The Greek homepage and filter use the original Portuguese place names.
+
+Generate the files WordPress loads, then rebuild both Playground bundles.
+
+```sh
+wp i18n make-php theme/languages/el.po
+wp i18n make-mo theme/languages/el.po
+wp i18n make-json theme/languages/el.po --domain=algarve-surf-schools --no-purge --pretty-print
+python3 scripts/build.py
+```
 
 ## Rebuild the preview
 

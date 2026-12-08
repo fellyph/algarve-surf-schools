@@ -9,6 +9,8 @@
   const empty = section.querySelector('.empty');
   const count = toolbar.querySelector('.result-count');
   const { matchesSchool, nextArea, nextLevel } = algarveDirectoryRules;
+  const { _n, sprintf } = wp.i18n;
+  const numberFormat = new Intl.NumberFormat(document.documentElement.lang || 'en');
   let state = { area: 'all', level: 'all' };
 
   function applyFilters(action, selected = 'all') {
@@ -31,8 +33,9 @@
     for (const button of buttons) {
       button.setAttribute('aria-pressed', String(button.dataset.level === state.level));
     }
-    const countFormat = visible === 1 ? count.dataset.singular : count.dataset.plural;
-    count.textContent = countFormat.replace('%d', visible);
+    /* translators: %s: Number of visible schools. */
+    const countFormat = _n('%s school', '%s schools', visible, 'algarve-surf-schools');
+    count.textContent = sprintf(countFormat, numberFormat.format(visible));
     empty.hidden = visible !== 0;
   }
   for (const button of buttons) {
