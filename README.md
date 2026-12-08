@@ -38,4 +38,4 @@ npm run test:e2e
 
 The suite builds a fresh bundle from your checkout and starts a disposable WordPress Playground server on port 9410. Chromium checks directory navigation, area and level filters, and links to school websites and booking pages. The tests intercept external pages so they can check the destinations without submitting a booking or contacting a school.
 
-GitHub Actions runs the same suite on pull requests and pushes to `main`.
+GitHub Actions runs the suite on every pull request and on pushes to `main`. GitHub requires the `e2e` check to pass before a pull request can merge into `main`.
