@@ -1,0 +1,16 @@
+<?php
+add_action( 'after_setup_theme', function () {
+	add_theme_support( 'title-tag' );
+	add_theme_support( 'responsive-embeds' );
+	add_theme_support( 'editor-styles' );
+	add_editor_style( 'editor.css' );
+} );
+add_action( 'wp_enqueue_scripts', function () {
+	wp_enqueue_style( 'algarve-surf', get_stylesheet_uri(), array(), '1.0' );
+	wp_enqueue_script( 'algarve-directory', get_theme_file_uri( 'directory.js' ), array(), '1.0', true );
+} );
+add_shortcode( 'algarve_surf_filters', function () {
+	ob_start();
+	get_template_part( 'filters' );
+	return ob_get_clean();
+} );

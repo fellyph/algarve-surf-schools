@@ -1,0 +1,41 @@
+{
+  "$schema": "https://playground.wordpress.net/blueprint-schema.json",
+  "meta": {
+    "title": "Algarve Surf Schools",
+    "author": "Algarve Surf Schools",
+    "description": "Explore Algarve surf schools by area and surf level and book directly with each operator."
+  },
+  "landingPage": "/",
+  "preferredVersions": {
+    "wp": "latest",
+    "php": "8.3"
+  },
+  "siteOptions": {
+    "blogname": "Algarve Surf Schools",
+    "blogdescription": "Find and book surf lessons across the Algarve, Portugal."
+  },
+  "steps": [
+    {
+      "step": "installTheme",
+      "themeData": {
+        "resource": "bundled",
+        "path": "/algarve-theme.zip"
+      },
+      "options": {
+        "activate": true
+      }
+    },
+    {
+      "step": "writeFile",
+      "path": "/tmp/algarve-surf-home.html",
+      "data": {
+        "resource": "bundled",
+        "path": "/content/home.html"
+      }
+    },
+    {
+      "step": "runPHP",
+      "code": "<?php\nrequire '/wordpress/wp-load.php';\n$content = str_replace( '{{ASSETS}}', esc_url( get_theme_file_uri( 'assets' ) ), file_get_contents( '/tmp/algarve-surf-home.html' ) );\n$page = get_page_by_path( 'surf-directory' );\n$id = wp_insert_post( wp_slash( array(\n    'ID' => $page ? $page->ID : 0,\n    'post_type' => 'page',\n    'post_title' => 'Algarve Surf Schools',\n    'post_name' => 'surf-directory',\n    'post_status' => 'publish',\n    'post_content' => $content,\n) ), true );\nif ( is_wp_error( $id ) ) { throw new Exception( $id->get_error_message() ); }\nupdate_option( 'show_on_front', 'page' );\nupdate_option( 'page_on_front', $id );\n"
+    }
+  ]
+}

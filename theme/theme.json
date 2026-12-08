@@ -1,0 +1,17 @@
+{
+  "version": 3,
+  "settings": {
+    "layout": {
+      "contentSize": "1100px",
+      "wideSize": "1400px"
+    },
+    "spacing": {
+      "blockGap": true
+    }
+  },
+  "styles": {
+    "spacing": {
+      "blockGap": "0"
+    }
+  }
+}

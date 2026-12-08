@@ -1,0 +1,5 @@
+.editor-styles-wrapper {color:#123d38;font:17px/1.5 system-ui,sans-serif}
+.editor-styles-wrapper h1,.editor-styles-wrapper h2,.editor-styles-wrapper h3 {font-family:Georgia,serif}
+.editor-styles-wrapper .schools-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
+.editor-styles-wrapper .school-card,.editor-styles-wrapper .surf-hero,.editor-styles-wrapper .level-guide {border:1px solid #c9d4cf;padding:18px}
+.editor-styles-wrapper .school-card img {width:100%;aspect-ratio:5/3;object-fit:cover}
