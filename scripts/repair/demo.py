@@ -33,11 +33,13 @@ def demo(rehearsed):
         if source.count(expected) != 1:
             raise ValueError("The rehearsed regression no longer matches the filter rule")
         (site / RULE).write_text(source.replace(expected, "return action === 'area' ? 'all' :"))
-        spec = ["directory-repair", "--project=en"]
+        spec = [r"directory-repair\.spec\.mjs$", "--project=en"]
         before = evidence / "before"
-        if not run("browser", before, site, spec) or not (before / "sagres-before.png").is_file():
+        exit_code = run("browser", before, site, spec)
+        if exit_code != 1 or not (before / "failure.json").is_file() or not (before / "sagres-before.png").is_file():
             raise RuntimeError("The expected Sagres regression did not reproduce")
-        if not run("proof", evidence / "proof", site):
+        proof = evidence / "proof"
+        if run("proof", proof, site) != 1 or json.loads((proof / "failure.json").read_text()) != ["proof", ["area transition"]]:
             raise RuntimeError("Expected the seeded area transition to fail verification")
         if rehearsed:
             proposal = {"edits": [{"path": RULE, "content": source}]}

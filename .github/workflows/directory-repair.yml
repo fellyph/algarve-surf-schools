@@ -25,7 +25,7 @@ permissions:
 
 env:
   DIRECTORY_TEST_WP_VERSION: ${{ inputs.wp }}
-  REPAIR_BRANCH: codex/repair-${{ inputs.signature }}
+  REPAIR_BRANCH: codex/repair-${{ inputs.signature }}-${{ github.sha }}
 
 jobs:
   reproduce:
@@ -46,7 +46,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          existing=$(gh pr list --state open --base main --head "$REPAIR_BRANCH" --json url --jq '.[0].url // empty')
+          existing=$(bash scripts/repair/open-pr.sh)
           if [[ -n "$existing" ]]; then
             echo "Existing repair: $existing" >> "$GITHUB_STEP_SUMMARY"
           elif [[ "$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)" == "$GITHUB_SHA" ]]; then
@@ -69,7 +69,7 @@ jobs:
           REPAIR_EVIDENCE: ${{ github.workspace }}/repair-results/reproduced
         run: |
           if grep -Fq '"area transition"' "$REPAIR_EVIDENCE/failure.json"; then
-            npm run test:e2e -- directory-repair || echo "See browser evidence alongside the original proof."
+            npm run test:e2e -- 'directory-repair\.spec\.mjs$' --project=en || echo "See browser evidence alongside the original proof."
           fi
       - if: "!cancelled() && steps.eligibility.outputs.run == 'true'"
         uses: actions/upload-artifact@v7
@@ -121,13 +121,22 @@ jobs:
           name: proposal-${{ github.run_attempt }}
           path: ${{ runner.temp }}
       - uses: ./.github/actions/directory-environment
+      - if: inputs.stage == 'browser'
+        uses: actions/download-artifact@v8
+        with:
+          name: reproduced-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/reproduced
       - name: Apply only permitted directory edits
         run: python3 scripts/repair/candidate.py apply "$RUNNER_TEMP/proposal.json"
       - name: Verify the fix, then the full suite
         env:
           STAGE: ${{ inputs.stage }}
         run: |
-          python3 scripts/repair/check.py "$STAGE" repair-results/fixed
+          replay=()
+          if [[ "$STAGE" == browser ]]; then
+            replay=(--replay "$RUNNER_TEMP/reproduced/failed-tests.json")
+          fi
+          python3 scripts/repair/check.py "$STAGE" repair-results/fixed "${replay[@]}"
           python3 scripts/repair/check.py all repair-results/verified
       - name: Rebuild both bundles and record the verified tree
         id: bundle

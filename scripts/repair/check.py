@@ -5,6 +5,7 @@ import json
 import os
 from pathlib import Path
 import re
+import shutil
 import subprocess
 import sys
 
@@ -65,6 +66,10 @@ def run(stage, evidence, root=Path.cwd(), args=()):
         code = process.wait()
     match = identify((evidence / "check.log").read_text(), evidence) if code else None
     if match:
+        if match[0] == "browser":
+            last_run = evidence / "browser/.last-run.json"
+            if last_run.is_file():
+                shutil.copyfile(last_run, evidence / "failed-tests.json")
         data = json.dumps(match, ensure_ascii=False)
         (evidence / "failure.json").write_text(data + "\n")
         if output := os.getenv("GITHUB_OUTPUT"):
@@ -80,5 +85,11 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("stage", choices=COMMANDS)
     parser.add_argument("evidence", type=Path)
+    parser.add_argument("--replay", type=Path, help="Record passing traces for the same failed Playwright tests.")
     args = parser.parse_args()
-    sys.exit(run(args.stage, args.evidence))
+    extra = []
+    if args.replay:
+        if args.stage != "browser":
+            parser.error("--replay requires the browser stage")
+        extra = ["--last-failed", "--last-failed-file", str(args.replay.resolve()), "--trace", "on"]
+    sys.exit(run(args.stage, args.evidence, args=extra))

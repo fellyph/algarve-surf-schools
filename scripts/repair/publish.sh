@@ -11,7 +11,7 @@ if [[ "$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)" != "$GITHUB_
   echo "Main advanced during verification. Skipping publication." >> "$GITHUB_STEP_SUMMARY"
   exit 0
 fi
-existing=$(gh pr list --state open --base main --head "$REPAIR_BRANCH" --json url --jq '.[0].url // empty')
+existing=$(bash scripts/repair/open-pr.sh)
 if [[ -n "$existing" ]]; then
   echo "Existing repair: $existing" >> "$GITHUB_STEP_SUMMARY"
   exit 0
