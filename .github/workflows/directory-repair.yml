@@ -37,6 +37,7 @@ jobs:
       pull-requests: read
     outputs:
       repeated: ${{ steps.retry.outputs.signature == inputs.signature }}
+      artifact: ${{ format('reproduced-{0}', github.run_attempt) }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -84,13 +85,15 @@ jobs:
     if: needs.reproduce.outputs.repeated == 'true'
     runs-on: ubuntu-24.04
     timeout-minutes: 10
+    outputs:
+      artifact: ${{ format('proposal-{0}', github.run_attempt) }}
     steps:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
       - uses: actions/download-artifact@v8
         with:
-          name: reproduced-${{ github.run_attempt }}
+          name: ${{ needs.reproduce.outputs.artifact }}
           path: evidence
       - run: python3 scripts/repair/candidate.py prompt evidence/check.log > "$RUNNER_TEMP/prompt.txt"
       - uses: openai/codex-action@7c536bb5d85a1862fb9196883f1e73ac7f857114 # v1
@@ -107,24 +110,25 @@ jobs:
           if-no-files-found: error
 
   validate:
-    needs: propose
+    needs: [reproduce, propose]
     runs-on: ubuntu-24.04
     timeout-minutes: 22
     outputs:
       tree: ${{ steps.bundle.outputs.tree }}
+      artifact: ${{ format('validation-{0}', github.run_attempt) }}
     steps:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
       - uses: actions/download-artifact@v8
         with:
-          name: proposal-${{ github.run_attempt }}
+          name: ${{ needs.propose.outputs.artifact }}
           path: ${{ runner.temp }}
       - uses: ./.github/actions/directory-environment
       - if: inputs.stage == 'browser'
         uses: actions/download-artifact@v8
         with:
-          name: reproduced-${{ github.run_attempt }}
+          name: ${{ needs.reproduce.outputs.artifact }}
           path: ${{ runner.temp }}/reproduced
       - name: Apply only permitted directory edits
         run: python3 scripts/repair/candidate.py apply "$RUNNER_TEMP/proposal.json"
@@ -152,7 +156,7 @@ jobs:
           if-no-files-found: ignore
 
   publish:
-    needs: validate
+    needs: [reproduce, propose, validate]
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     permissions:
@@ -165,15 +169,17 @@ jobs:
           persist-credentials: false
       - uses: actions/download-artifact@v8
         with:
-          name: proposal-${{ github.run_attempt }}
+          name: ${{ needs.propose.outputs.artifact }}
           path: ${{ runner.temp }}
       - uses: actions/download-artifact@v8
         with:
-          name: reproduced-${{ github.run_attempt }}
+          name: ${{ needs.reproduce.outputs.artifact }}
           path: ${{ runner.temp }}/reproduced
       - name: Reconstruct the verified tree and open a draft
         env:
           GH_TOKEN: ${{ github.token }}
           VERIFIED_TREE: ${{ needs.validate.outputs.tree }}
+          FAILURE_ARTIFACT: ${{ needs.reproduce.outputs.artifact }}
+          PASS_ARTIFACT: ${{ needs.validate.outputs.artifact }}
           STAGE: ${{ inputs.stage }}
         run: bash scripts/repair/publish.sh

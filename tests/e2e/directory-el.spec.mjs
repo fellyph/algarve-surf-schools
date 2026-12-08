@@ -24,6 +24,10 @@ test('shows the Greek directory and opens the original booking page', async ({ p
   await page.getByRole('banner').getByRole('link', { name: 'Κλείσε μάθημα' }).click();
   await expect(page).toHaveURL(/#schools$/);
   await expect(page.getByRole('article')).toHaveCount(6);
+  await expect(page.getByRole('article').locator('.level-label')).toHaveText([
+    'Μάθημα μεσαίου επιπέδου', 'Μάθημα για αρχάριους', 'Μάθημα για αρχάριους',
+    'Μάθημα για αρχάριους', 'Μάθημα για προχωρημένους', 'Μάθημα μεσαίου επιπέδου',
+  ]);
   await expect(page.getByRole('img', { name: 'Σέρφερ σε αφρισμένο κύμα στα ανοιχτά του Sagres' })).toBeVisible();
 
   const [bookingPage] = await Promise.all([

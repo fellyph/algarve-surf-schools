@@ -21,12 +21,12 @@ run_url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
 artifact_url() {
   local id
   id=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts?per_page=100" \
-    --jq ".artifacts[] | select(.name == \"$1-$GITHUB_RUN_ATTEMPT\") | .id")
+    --jq ".artifacts[] | select(.name == \"$1\") | .id")
   test -n "$id" || return 1
   echo "$run_url/artifacts/$id"
 }
-before=$(artifact_url reproduced)
-after=$(artifact_url validation)
+before=$(artifact_url "$FAILURE_ARTIFACT")
+after=$(artifact_url "$PASS_ARTIFACT")
 case "$STAGE" in
   proof) command='npm run verify:filters' ;;
   php) command='npm run test:php' ;;

@@ -54,6 +54,9 @@ test.describe('directory filter verification', () => {
     await expect(areaFilter(page).locator('option')).toHaveText(areas);
     await expect(levelFilters(page).getByRole('button')).toHaveText(levels);
     await expectDirectoryState(page, initialState);
+    await expect(page.getByRole('article').locator('.level-label')).toHaveText(
+      catalog.map(({ level }) => `${level} lesson`),
+    );
   });
 
   for (const area of areas) {
