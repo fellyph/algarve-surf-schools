@@ -1,10 +1,11 @@
 """Bundle the theme and homepage for WordPress Playground using only Python 3."""
+from argparse import ArgumentParser
 from io import BytesIO
 from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 ROOT = Path(__file__).resolve().parents[1]
-OUTPUT = ROOT / "dist" / "algarve-surf-schools.zip"
+OUTPUT = Path("dist/algarve-surf-schools.zip")
 
 
 def add_file(archive, name, data):
@@ -15,7 +16,7 @@ def add_file(archive, name, data):
     archive.writestr(entry, data)
 
 
-def build():
+def build(output=OUTPUT):
     theme = ROOT / "theme"
     theme_zip = BytesIO()
     with ZipFile(theme_zip, "w") as archive:
@@ -24,13 +25,16 @@ def build():
                 name = "algarve-surf-schools/" + path.relative_to(theme).as_posix()
                 add_file(archive, name, path.read_bytes())
 
-    OUTPUT.parent.mkdir(exist_ok=True)
-    with ZipFile(OUTPUT, "w") as archive:
+    output_path = ROOT / output
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    with ZipFile(output_path, "w") as archive:
         for name in ("blueprint.json", "content/home.html"):
             add_file(archive, name, (ROOT / name).read_bytes())
         add_file(archive, "algarve-theme.zip", theme_zip.getvalue())
-    print(OUTPUT.relative_to(ROOT))
+    print(output)
 
 
 if __name__ == "__main__":
-    build()
+    parser = ArgumentParser(description=__doc__)
+    parser.add_argument("--output", type=Path, default=OUTPUT)
+    build(parser.parse_args().output)
