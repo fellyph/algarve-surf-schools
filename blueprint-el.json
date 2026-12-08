@@ -1,0 +1,53 @@
+{
+  "$schema": "https://playground.wordpress.net/blueprint-schema.json",
+  "meta": {
+    "title": "Σχολές σερφ στο Αλγκάρβε",
+    "author": "Algarve Surf Schools",
+    "description": "Βρες σχολές σερφ στο Αλγκάρβε ανά περιοχή και επίπεδο και κλείσε μάθημα απευθείας με τη σχολή."
+  },
+  "landingPage": "/",
+  "preferredVersions": {
+    "wp": "latest",
+    "php": "8.3"
+  },
+  "siteOptions": {
+    "blogname": "Σχολές σερφ στο Αλγκάρβε",
+    "blogdescription": "Βρες και κλείσε μαθήματα σερφ στο Αλγκάρβε της Πορτογαλίας."
+  },
+  "steps": [
+    {
+      "step": "setSiteLanguage",
+      "language": "el"
+    },
+    {
+      "step": "installTheme",
+      "themeData": {
+        "resource": "bundled",
+        "path": "/algarve-theme.zip"
+      },
+      "options": {
+        "activate": true
+      }
+    },
+    {
+      "step": "writeFile",
+      "path": "/tmp/algarve-surf-home.html",
+      "data": {
+        "resource": "bundled",
+        "path": "/content/home-el.html"
+      }
+    },
+    {
+      "step": "writeFile",
+      "path": "/tmp/algarve-install-home.php",
+      "data": {
+        "resource": "bundled",
+        "path": "/install-home.php"
+      }
+    },
+    {
+      "step": "runPHP",
+      "code": "<?php require '/tmp/algarve-install-home.php';"
+    }
+  ]
+}

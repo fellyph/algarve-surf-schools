@@ -2,6 +2,8 @@
 Theme Name: Algarve Surf Schools
 Description: A coastal field guide to surf lessons in southern Portugal.
 Version: 1.0
+Text Domain: algarve-surf-schools
+Domain Path: /languages
 */
 @font-face{font-family:DM Sans;src:url(assets/dm-sans.woff2) format("woff2");font-weight:400 700;font-display:swap}
 @font-face{font-family:DM Serif Text;src:url(assets/dm-serif.woff2) format("woff2");font-weight:400;font-display:swap}
