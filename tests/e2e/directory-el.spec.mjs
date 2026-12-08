@@ -14,7 +14,12 @@ test('shows the Greek directory and opens the original booking page', async ({ p
   await expect(page).toHaveTitle(/Σχολές σερφ στο Αλγκάρβε/);
   await expect(page.getByRole('heading', { level: 1, name: /Βρες το κύμα σου/ })).toBeVisible();
   await expect(page.getByRole('navigation', { name: 'Κύρια πλοήγηση' })).toBeVisible();
-  await expect(page.getByText('Συντελεστές φωτογραφιών')).toBeVisible();
+  await expect(page.locator('.wordmark')).toHaveText('Αλγκάρβε Σχολές σερφ');
+  await page.getByText('Συντελεστές φωτογραφιών').click();
+  await expect(page.locator('.credits p')).toHaveText(
+    'Φωτογραφίες του Αλγκάρβε στο Unsplash από Bernd Dittrich (Sagres), Tino Rischawy, Cassia Tofano, Pier, Daniel J. Schwarz και Tanya Chuvpylova.',
+  );
+  await expect(page.getByRole('link', { name: 'Tanya Chuvpylova' })).toHaveAttribute('href', 'https://unsplash.com/photos/aBSx1jGyyVU');
 
   await page.getByRole('banner').getByRole('link', { name: 'Κλείσε μάθημα' }).click();
   await expect(page).toHaveURL(/#schools$/);

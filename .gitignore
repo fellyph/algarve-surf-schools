@@ -1,4 +1,6 @@
 /node_modules/
 /.playground-e2e/
+/.playground-phpunit/
 /playwright-report/
 /test-results/
+/vendor/

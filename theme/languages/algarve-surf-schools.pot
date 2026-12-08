@@ -1,0 +1,136 @@
+# Translation template for Algarve Surf Schools.
+msgid ""
+msgstr ""
+"Project-Id-Version: Algarve Surf Schools 1.0\n"
+"Report-Msgid-Bugs-To: https://github.com/fellyph/algarve-surf-schools/issues\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: \n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: algarve-surf-schools\n"
+
+#. Theme Name of the theme
+#: style.css
+#: footer.php:2
+msgid "Algarve Surf Schools"
+msgstr ""
+
+#. Description of the theme
+#: style.css
+msgid "A coastal field guide to surf lessons in southern Portugal."
+msgstr ""
+
+#: filters.php:2
+msgid "Filter schools by surf level"
+msgstr ""
+
+#: filters.php:5
+msgid "All levels"
+msgstr ""
+
+#: filters.php:6
+msgid "Beginner"
+msgstr ""
+
+#: filters.php:7
+msgid "Intermediate"
+msgstr ""
+
+#: filters.php:8
+msgid "Advanced"
+msgstr ""
+
+#: filters.php:17
+msgid "Filter schools by area"
+msgstr ""
+
+#: filters.php:18
+msgid "All areas"
+msgstr ""
+
+#: filters.php:21
+msgctxt "Algarve place name"
+msgid "Aljezur"
+msgstr ""
+
+#: filters.php:22
+msgctxt "Algarve place name"
+msgid "Carrapateira"
+msgstr ""
+
+#: filters.php:23
+msgctxt "Algarve place name"
+msgid "Lagos"
+msgstr ""
+
+#: filters.php:24
+msgctxt "Algarve place name"
+msgid "Portimão"
+msgstr ""
+
+#: filters.php:25
+msgctxt "Algarve place name"
+msgid "Raposeira"
+msgstr ""
+
+#: filters.php:26
+#: footer.php:8
+msgctxt "Algarve place name"
+msgid "Sagres"
+msgstr ""
+
+#: footer.php:2
+msgid "Back to top"
+msgstr ""
+
+#: footer.php:3
+msgid "Photography credits"
+msgstr ""
+
+#. translators: Links to photos by %1$s: Bernd Dittrich, %2$s: Bernd Dittrich (Sagres), %3$s: Tino Rischawy, %4$s: Cassia Tofano, %5$s: Pier, %6$s: Daniel J. Schwarz, %7$s: Tanya Chuvpylova.
+#: footer.php:6
+#, php-format
+msgid "Algarve photographs on Unsplash by %1$s (%2$s), %3$s, %4$s, %5$s, %6$s and %7$s."
+msgstr ""
+
+#: header.php:11
+msgid "Skip to content"
+msgstr ""
+
+#: header.php:13
+msgid "Algarve Surf Schools home"
+msgstr ""
+
+#. translators: %1$s and %2$s wrap the smaller line of the wordmark.
+#: header.php:17
+#, php-format
+msgid "Algarve %1$sSurf Schools%2$s"
+msgstr ""
+
+#: header.php:19
+msgid "Main navigation"
+msgstr ""
+
+#: header.php:19
+msgid "School directory"
+msgstr ""
+
+#: header.php:19
+msgid "Surf levels"
+msgstr ""
+
+#: header.php:20
+msgid "Book a class"
+msgstr ""
+
+#. translators: %s: Number of visible schools.
+#: directory.js:37
+#, js-format
+msgid "%s school"
+msgid_plural "%s schools"
+msgstr[0] ""
+msgstr[1] ""

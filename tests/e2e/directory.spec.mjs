@@ -99,3 +99,26 @@ test('applies the level guide selection across all areas', async ({ page }) => {
     'Portimão Surf Clube',
   ]);
 });
+
+test('announces all three plural forms supplied by WordPress', async ({ page }) => {
+  await page.evaluate(() => {
+    wp.i18n.setLocaleData({
+      '': {
+        lang: 'pl',
+        plural_forms: 'nplurals=3; plural=(n == 1 ? 0 : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? 1 : 2);',
+      },
+      '%s school': ['%s szkoła', '%s szkoły', '%s szkół'],
+    }, 'algarve-surf-schools');
+  });
+
+  const area = page.getByRole('combobox', { name: 'Filter schools by area' });
+  const advanced = page.getByRole('button', { name: 'Advanced' });
+  const status = page.getByRole('status');
+
+  await area.selectOption('sagres');
+  await expect(status).toHaveText('1 szkoła');
+  await advanced.click();
+  await expect(status).toHaveText('0 szkół');
+  await area.selectOption('all');
+  await expect(status).toHaveText('4 szkoły');
+});

@@ -1,0 +1,135 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Algarve Surf Schools 1.0\n"
+"Report-Msgid-Bugs-To: https://github.com/fellyph/algarve-surf-schools/issues\n"
+"Last-Translator: Algarve Surf Schools contributors\n"
+"Language-Team: Greek\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-12-08T19:45:15+00:00\n"
+"PO-Revision-Date: 2026-12-08T19:45:15+00:00\n"
+"Language: el\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: header.php:11
+msgid "Skip to content"
+msgstr "Μετάβαση στο περιεχόμενο"
+
+#: header.php:13
+msgid "Algarve Surf Schools home"
+msgstr "Σχολές σερφ στο Αλγκάρβε, αρχική σελίδα"
+
+#. translators: %1$s and %2$s wrap the smaller line of the wordmark.
+#: header.php:17
+#, php-format
+msgid "Algarve %1$sSurf Schools%2$s"
+msgstr "Αλγκάρβε %1$sΣχολές σερφ%2$s"
+
+#: header.php:19
+msgid "Main navigation"
+msgstr "Κύρια πλοήγηση"
+
+#: header.php:19
+msgid "School directory"
+msgstr "Κατάλογος σχολών"
+
+#: header.php:19
+msgid "Surf levels"
+msgstr "Επίπεδα σερφ"
+
+#: header.php:20
+msgid "Book a class"
+msgstr "Κλείσε μάθημα"
+
+#. Theme Name of the theme
+#: style.css
+#: footer.php:2
+msgid "Algarve Surf Schools"
+msgstr "Σχολές σερφ στο Αλγκάρβε"
+
+#: footer.php:2
+msgid "Back to top"
+msgstr "Επιστροφή στην κορυφή"
+
+#: footer.php:3
+msgid "Photography credits"
+msgstr "Συντελεστές φωτογραφιών"
+
+#. translators: Links to photos by %1$s: Bernd Dittrich, %2$s: Bernd Dittrich (Sagres), %3$s: Tino Rischawy, %4$s: Cassia Tofano, %5$s: Pier, %6$s: Daniel J. Schwarz, %7$s: Tanya Chuvpylova.
+#: footer.php:6
+#, php-format
+msgid "Algarve photographs on Unsplash by %1$s (%2$s), %3$s, %4$s, %5$s, %6$s and %7$s."
+msgstr "Φωτογραφίες του Αλγκάρβε στο Unsplash από %1$s (%2$s), %3$s, %4$s, %5$s, %6$s και %7$s."
+
+#: filters.php:2
+msgid "Filter schools by surf level"
+msgstr "Φίλτρο σχολών ανά επίπεδο σερφ"
+
+#: filters.php:5
+msgid "All levels"
+msgstr "Όλα τα επίπεδα"
+
+#: filters.php:6
+msgid "Beginner"
+msgstr "Αρχάριοι"
+
+#: filters.php:7
+msgid "Intermediate"
+msgstr "Μεσαίο επίπεδο"
+
+#: filters.php:8
+msgid "Advanced"
+msgstr "Προχωρημένοι"
+
+#. translators: %s: Number of visible schools.
+#: directory.js:37
+#, js-format
+msgid "%s school"
+msgid_plural "%s schools"
+msgstr[0] "%s σχολή"
+msgstr[1] "%s σχολές"
+
+#: filters.php:17
+msgid "Filter schools by area"
+msgstr "Φίλτρο σχολών ανά περιοχή"
+
+#: filters.php:18
+msgid "All areas"
+msgstr "Όλες οι περιοχές"
+
+#. Description of the theme
+#: style.css
+msgid "A coastal field guide to surf lessons in southern Portugal."
+msgstr "Οδηγός για μαθήματα σερφ στις ακτές της νότιας Πορτογαλίας."
+
+#: filters.php:21
+msgctxt "Algarve place name"
+msgid "Aljezur"
+msgstr ""
+
+#: filters.php:22
+msgctxt "Algarve place name"
+msgid "Carrapateira"
+msgstr ""
+
+#: filters.php:23
+msgctxt "Algarve place name"
+msgid "Lagos"
+msgstr ""
+
+#: filters.php:24
+msgctxt "Algarve place name"
+msgid "Portimão"
+msgstr ""
+
+#: filters.php:25
+msgctxt "Algarve place name"
+msgid "Raposeira"
+msgstr ""
+
+#: filters.php:26
+#: footer.php:8
+msgctxt "Algarve place name"
+msgid "Sagres"
+msgstr ""
