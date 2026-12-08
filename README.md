@@ -92,3 +92,21 @@ Run `npm run test:e2e -- directory-visual` to compare the populated and empty En
 ```sh
 npm run test:e2e -- directory-visual --update-snapshots
 ```
+
+## Scheduled verification and draft repairs
+
+GitHub checks `main` daily at 07:17 Europe/Lisbon, on pushes, and through **Actions → End-to-end tests → Run workflow**. The first job resolves the stable WordPress release once. Retries and candidate checks use that version in their disposable test bundles. Preview bundles use the WordPress version in the published Blueprint.
+
+If a Z3 counterexample, PHPUnit assertion, or Playwright assertion repeats on a fresh runner, the workflow gives Codex the diagnostic log and asks for a source change. The agent can propose edits to the directory rules, browser interactions, shortcode PHP, and stylesheet. A separate runner validates the filenames, repeats the failing check, runs `npm run verify`, and rebuilds both language bundles. The publisher reconstructs the verified Git tree and opens a draft PR against the tested revision of `main`. The PR links to the original run and the failing and passing evidence. For an area-transition failure, look for the Sagres directory screenshots. Ordinary PRs run verification only.
+
+To enable repairs, add an `OPENAI_API_KEY` repository Actions secret and enable **Settings → Actions → General → Allow GitHub Actions to create and approve pull requests**. Use the read-only default workflow token. Only the publisher job needs write permissions. A maintainer reviews the draft and can approve its PR checks in the merge box. The schedule starts when the workflow reaches the default branch.
+
+### Rehearse the area-filter repair
+
+Install the verification dependencies above. The presenter command uses the committed revision and a temporary copy of the site. Select Advanced to see Good Feeling’s coaching session, then choose Sagres. The seeded bug clears Advanced and reveals a beginner lesson. The fixed directory keeps Advanced selected and shows zero matches.
+
+```sh
+npm run demo:repair -- --rehearsed
+```
+
+For a live agent proposal, run `npm run demo:repair` with an authenticated Codex CLI. Both modes use the same focused Playwright assertions and full verification suite. Each run writes its own logs, diff, and before/after screenshots under `repair-results/demo-*/`. Open the printed `preview.md` for the local PR preview. The rehearsal defaults to WordPress 7.2. Set `DIRECTORY_TEST_WP_VERSION` to reproduce a particular CI run.

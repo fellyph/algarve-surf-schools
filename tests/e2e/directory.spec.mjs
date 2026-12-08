@@ -91,12 +91,9 @@ test('applies the level guide selection across all areas', async ({ page }) => {
   await expect(page).toHaveURL(/#schools$/);
   await expect(area).toHaveValue('all');
   await expect(advanced).toHaveAttribute('aria-pressed', 'true');
-  await expect(page.getByRole('status')).toHaveText('4 schools');
+  await expect(page.getByRole('status')).toHaveText('1 school');
   await expect(page.getByRole('main').getByRole('article').getByRole('heading')).toHaveText([
-    'Algarve Adventure',
-    'Tiny Whale Surf School',
     'Good Feeling Surf School',
-    'Portimão Surf Clube',
   ]);
 });
 
@@ -120,5 +117,6 @@ test('announces all three plural forms supplied by WordPress', async ({ page }) 
   await advanced.click();
   await expect(status).toHaveText('0 szkół');
   await area.selectOption('all');
-  await expect(status).toHaveText('4 szkoły');
+  await page.getByRole('button', { name: 'Intermediate' }).click();
+  await expect(status).toHaveText('2 szkoły');
 });

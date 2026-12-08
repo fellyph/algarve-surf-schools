@@ -4,6 +4,10 @@ on:
   pull_request:
   push:
     branches: [main]
+  schedule:
+    - cron: '17 7 * * *'
+      timezone: Europe/Lisbon
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -11,24 +15,48 @@ permissions:
 jobs:
   e2e:
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    timeout-minutes: 15
+    outputs:
+      signature: ${{ steps.verify.outputs.signature }}
+      stage: ${{ steps.verify.outputs.stage }}
+      wp: ${{ steps.runtime.outputs.wp }}
     steps:
       - uses: actions/checkout@v7
-      - uses: actions/setup-node@v7
         with:
-          node-version: 22
-          cache: npm
-      - uses: shivammathur/setup-php@v2
-        with:
-          php-version: '8.3'
-          coverage: none
-      - run: npm ci
-      - run: composer install --no-interaction --prefer-dist
-      - run: npx playwright install --with-deps chromium
-      - run: npm run verify
+          persist-credentials: false
+      - name: Check repair classification and patch boundaries
+        run: python3 -B -m unittest discover -s scripts/repair
+      - uses: ./.github/actions/directory-environment
+      - name: Resolve the stable WordPress version for this run
+        id: runtime
+        run: |
+          wp=$(curl --fail --silent --show-error --retry 2 'https://api.wordpress.org/core/version-check/1.7/?locale=en_US' | jq -er 'first(.offers[] | select(.response == "upgrade") | .current) | select(test("^[0-9]+(\\.[0-9]+){1,2}$"))')
+          echo "wp=$wp" >> "$GITHUB_OUTPUT"
+      - name: Verify the directory
+        id: verify
+        env:
+          DIRECTORY_TEST_WP_VERSION: ${{ steps.runtime.outputs.wp }}
+        run: python3 scripts/repair/check.py all repair-results/original
       - uses: actions/upload-artifact@v7
         if: failure()
         with:
-          name: playwright-test-results
-          path: test-results/
+          name: original-${{ github.run_attempt }}
+          path: repair-results/original/
           if-no-files-found: ignore
+
+  repair:
+    needs: e2e
+    if: >-
+      ${{ failure() && needs.e2e.result == 'failure' && needs.e2e.outputs.signature != '' &&
+          github.ref == 'refs/heads/main' && github.event_name != 'pull_request' }}
+    permissions:
+      contents: write
+      pull-requests: write
+      actions: read
+    uses: ./.github/workflows/directory-repair.yml
+    with:
+      signature: ${{ needs.e2e.outputs.signature }}
+      stage: ${{ needs.e2e.outputs.stage }}
+      wp: ${{ needs.e2e.outputs.wp }}
+    secrets:
+      OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}

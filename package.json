@@ -2,6 +2,7 @@
   "name": "algarve-surf-schools",
   "private": true,
   "scripts": {
+    "demo:repair": "python3 -B scripts/repair/demo.py",
     "verify": "npm run verify:filters && npm run test:php && npm run test:e2e",
     "verify:filters": "node scripts/verify-directory-rules.mjs",
     "test:php": "sh scripts/test-php.sh",

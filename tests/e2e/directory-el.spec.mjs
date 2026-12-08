@@ -24,6 +24,10 @@ test('shows the Greek directory and opens the original booking page', async ({ p
   await page.getByRole('banner').getByRole('link', { name: 'Κλείσε μάθημα' }).click();
   await expect(page).toHaveURL(/#schools$/);
   await expect(page.getByRole('article')).toHaveCount(6);
+  await expect(page.getByRole('article').locator('.level-label')).toHaveText([
+    'Μάθημα μεσαίου επιπέδου', 'Μάθημα για αρχάριους', 'Μάθημα για αρχάριους',
+    'Μάθημα για αρχάριους', 'Μάθημα για προχωρημένους', 'Μάθημα μεσαίου επιπέδου',
+  ]);
   await expect(page.getByRole('img', { name: 'Σέρφερ σε αφρισμένο κύμα στα ανοιχτά του Sagres' })).toBeVisible();
 
   const [bookingPage] = await Promise.all([
@@ -53,5 +57,14 @@ test('filters and announces Greek results at a mobile viewport', async ({ page }
 
   await page.getByRole('link', { name: 'Δες σχολές για προχωρημένους' }).click();
   await expect(page).toHaveURL(/#schools$/);
-  await expect(status).toHaveText('4 σχολές');
+  await expect(status).toHaveText('1 σχολή');
+
+  const schools = page.getByRole('article').getByRole('heading', { level: 3 });
+  await expect(schools).toHaveText(['Good Feeling Surf School']);
+  await page.getByRole('button', { name: 'Μεσαίο επίπεδο' }).click();
+  await expect(status).toHaveText('2 σχολές');
+  await expect(schools).toHaveText(['Algarve Adventure', 'Portimão Surf Clube']);
+  await page.getByRole('button', { name: 'Αρχάριοι' }).click();
+  await expect(status).toHaveText('3 σχολές');
+  await expect(schools).toHaveText(['Sagres Surf School', 'Tiny Whale Surf School', 'Algarve Surf School']);
 });
