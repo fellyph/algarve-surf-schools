@@ -8,6 +8,6 @@ const algarveDirectoryRules = {
   },
 
   nextLevel(level, action, selected) {
-    return action === 'area' ? 'all' : action === 'reset' ? 'all' : selected;
+    return action === 'area' ? level : action === 'reset' ? 'all' : selected;
   },
 };
