@@ -13,7 +13,8 @@ export default defineConfig({
   },
   webServer: {
     command: `python3 scripts/build.py --output ${bundle} && wp-playground-cli server --blueprint=${bundle} --port=${port}`,
-    url: baseURL,
+    // Playground can serve requests before it finishes running the Blueprint.
+    wait: { stdout: /WordPress is running on/ },
     timeout: 120_000,
   },
 });
