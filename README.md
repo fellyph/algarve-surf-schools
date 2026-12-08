@@ -25,3 +25,17 @@ To open the same bundle locally with the Playground CLI, run the following comma
 ```sh
 npx @wp-playground/cli@latest server --blueprint=dist/algarve-surf-schools.zip
 ```
+
+## Run the end-to-end tests
+
+With Node.js 22 and Python 3 installed, run these commands from the repository root.
+
+```sh
+npm ci
+npx playwright install chromium
+npm run test:e2e
+```
+
+The suite builds a fresh bundle from your checkout and starts a disposable WordPress Playground server on port 9410. Chromium checks directory navigation, area and level filters, and links to school websites and booking pages. The tests intercept external pages so they can check the destinations without submitting a booking or contacting a school.
+
+GitHub Actions runs the same suite on pull requests and pushes to `main`.
