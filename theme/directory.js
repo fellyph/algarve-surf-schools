@@ -8,44 +8,46 @@
   const buttons = [...toolbar.querySelectorAll('[data-level]')];
   const empty = section.querySelector('.empty');
   const count = toolbar.querySelector('.result-count');
-  let level = 'all';
+  const { matchesSchool, nextArea, nextLevel } = algarveDirectoryRules;
+  let state = { area: 'all', level: 'all' };
 
-  function applyFilters() {
+  function applyFilters(action, selected = 'all') {
+    state = {
+      area: nextArea(state.area, action, selected),
+      level: nextLevel(state.level, action, selected),
+    };
+    area.value = state.area;
+
     let visible = 0;
     for (const card of cards) {
-      const matchLevel = level === 'all' || card.classList.contains('teaches-' + level);
-      const matchArea = area.value === 'all' || card.classList.contains('area-' + area.value);
-      card.hidden = !(matchLevel && matchArea);
+      card.hidden = !matchesSchool(
+        state.area,
+        state.level,
+        card.classList.contains('area-' + state.area),
+        card.classList.contains('teaches-' + state.level),
+      );
       if (!card.hidden) visible++;
     }
     for (const button of buttons) {
-      button.setAttribute('aria-pressed', String(button.dataset.level === level));
+      button.setAttribute('aria-pressed', String(button.dataset.level === state.level));
     }
     count.textContent = visible + (visible === 1 ? ' school' : ' schools');
     empty.hidden = visible !== 0;
   }
   for (const button of buttons) {
-    button.addEventListener('click', () => {
-      level = button.dataset.level;
-      applyFilters();
-    });
+    button.addEventListener('click', () => applyFilters('level', button.dataset.level));
   }
-  area.addEventListener('change', applyFilters);
+  area.addEventListener('change', () => applyFilters('area', area.value));
   for (const link of document.querySelectorAll('.level-list a[data-level]')) {
     link.addEventListener('click', () => {
-      level = link.dataset.level;
-      area.value = 'all';
-      applyFilters();
-      buttons.find(button => button.dataset.level === level)?.focus({preventScroll: true});
+      applyFilters('guide', link.dataset.level);
+      buttons.find(button => button.dataset.level === state.level)?.focus({preventScroll: true});
     });
   }
   empty.querySelector('button').addEventListener('click', () => {
-    level = 'all';
-    area.value = 'all';
-    applyFilters();
+    applyFilters('reset');
     buttons[0].focus();
   });
-  area.value = 'all';
-  applyFilters();
+  applyFilters('reset');
   toolbar.hidden = false;
 })();

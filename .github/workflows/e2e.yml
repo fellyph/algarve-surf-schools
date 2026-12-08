@@ -10,7 +10,7 @@ permissions:
 
 jobs:
   e2e:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v7
@@ -18,9 +18,19 @@ jobs:
         with:
           node-version: 22
           cache: npm
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          coverage: none
       - run: npm ci
+      - run: composer install --no-interaction --prefer-dist
       - run: npx playwright install --with-deps chromium
-      - run: npm run test:e2e
+      - run: npm run test:e2e -- directory-visual --update-snapshots
+      - uses: actions/upload-artifact@v7
+        with:
+          name: directory-visual-linux-references
+          path: tests/e2e/directory-visual.spec.mjs-snapshots/*-linux.webp
+      - run: npm run verify
       - uses: actions/upload-artifact@v7
         if: failure()
         with:

@@ -7,7 +7,8 @@ add_action( 'after_setup_theme', function () {
 } );
 add_action( 'wp_enqueue_scripts', function () {
 	wp_enqueue_style( 'algarve-surf', get_stylesheet_uri(), array(), '1.0' );
-	wp_enqueue_script( 'algarve-directory', get_theme_file_uri( 'directory.js' ), array(), '1.0', true );
+	wp_enqueue_script( 'algarve-directory-rules', get_theme_file_uri( 'directory-rules.js' ), array(), '1.1', true );
+	wp_enqueue_script( 'algarve-directory', get_theme_file_uri( 'directory.js' ), array( 'algarve-directory-rules' ), '1.1', true );
 } );
 add_shortcode( 'algarve_surf_filters', function () {
 	ob_start();

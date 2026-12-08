@@ -2,10 +2,15 @@
   "name": "algarve-surf-schools",
   "private": true,
   "scripts": {
+    "verify": "npm run verify:filters && npm run test:php && npm run test:e2e",
+    "verify:filters": "node scripts/verify-directory-rules.mjs",
+    "test:php": "sh scripts/test-php.sh",
     "test:e2e": "playwright test"
   },
   "devDependencies": {
     "@playwright/test": "1.65.2",
-    "@wp-playground/cli": "3.1.54"
+    "@wp-playground/cli": "3.1.54",
+    "acorn": "8.19.0",
+    "z3-solver": "5.5.0"
   }
 }

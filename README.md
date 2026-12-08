@@ -26,16 +26,43 @@ To open the same bundle locally with the Playground CLI, run the following comma
 npx @wp-playground/cli@latest server --blueprint=dist/algarve-surf-schools.zip
 ```
 
-## Run the end-to-end tests
+## Verify the directory
 
-With Node.js 22 and Python 3 installed, run these commands from the repository root.
+With Node.js 22, Python 3, PHP 8.3 or later, and Composer installed, run these commands from the repository root.
 
 ```sh
 npm ci
+composer install
 npx playwright install chromium
-npm run test:e2e
+npm run verify
 ```
 
-The suite builds a fresh bundle from your checkout and starts a disposable WordPress Playground server on port 9410. Chromium checks directory navigation, area and level filters, and links to school websites and booking pages. The tests intercept external pages so they can check the destinations without submitting a booking or contacting a school.
+GitHub Actions runs the same command in the required `e2e` check on pull requests and pushes to `main`.
 
-GitHub Actions runs the suite on every pull request and on pushes to `main`. GitHub requires the `e2e` check to pass before a pull request can merge into `main`.
+### Check the filter rules
+
+Run `npm run verify:filters` to check just the [JavaScript rules](theme/directory-rules.js). The [verifier](scripts/verify-directory-rules.mjs) translates the actual rules to SMT-LIB and asks Z3 for a counterexample to each requirement. It checks which schools qualify and how each supported action updates the area and level. The proof covers arbitrary area and level slugs and assumes the page supplies the correct school membership flags. The browser tests check that connection for the published catalog. See [Anthropic's article on turning tests into proofs](https://www.anthropic.com/research/formal-verification).
+
+### Test the filter shortcode
+
+Run `npm run test:php` to run PHPUnit inside Playground. The [PHP tests](tests/php/FilterShortcodeTest.php) load WordPress from a fresh bundle and check the labels, option values, default level, and live status region rendered by the shortcode. See the [Playground guide to running PHPUnit](https://developer.wordpress.org/playground/handbook/guides/phpunit-testing/).
+
+### Check the browser behavior
+
+Run `npm run test:e2e` to build a fresh bundle and start a disposable Playground server on port 9410. Chromium checks navigation, the filters, and the booking and website links. The tests intercept external pages so they can check the destinations without submitting a booking or contacting a school.
+
+To run just the [filter specification](tests/e2e/directory-verification.spec.mjs), use the same setup as the end-to-end tests.
+
+```sh
+npm run test:e2e -- directory-verification
+```
+
+Playwright checks the initial page and all 28 filter states for the current catalog. It tries every area selection, level button, and level guide link from each state. It also checks the reset button from each empty state. Update the specification when you intentionally change the catalog or the available filters. See the [WordPress guide to testing with Playground](https://developer.wordpress.org/playground/handbook/guides/e2e-testing-with-playwright/).
+
+### Compare the directory screenshots
+
+Run `npm run test:e2e -- directory-visual` to compare the populated and empty directory at desktop and mobile widths. The reference screenshots are stored separately for Linux and macOS. GitHub Actions uses Ubuntu 24.04 for the Linux comparisons. When the design changes intentionally, regenerate the references in the matching environment and review the image diffs before committing them.
+
+```sh
+npm run test:e2e -- directory-visual --update-snapshots
+```

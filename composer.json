@@ -1,0 +1,13 @@
+{
+    "name": "fellyph/algarve-surf-schools",
+    "description": "PHP test dependencies for the Algarve Surf Schools directory",
+    "type": "project",
+    "require-dev": {
+        "phpunit/phpunit": "^12.5"
+    },
+    "config": {
+        "platform": {
+            "php": "8.3.0"
+        }
+    }
+}
