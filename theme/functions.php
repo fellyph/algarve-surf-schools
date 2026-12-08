@@ -9,7 +9,8 @@ add_action( 'after_setup_theme', function () {
 add_action( 'wp_enqueue_scripts', function () {
 	wp_enqueue_style( 'algarve-surf', get_stylesheet_uri(), array(), '1.0' );
 	wp_enqueue_script( 'algarve-directory-rules', get_theme_file_uri( 'directory-rules.js' ), array(), '1.2', true );
-	wp_enqueue_script( 'algarve-directory', get_theme_file_uri( 'directory.js' ), array( 'algarve-directory-rules' ), '1.2', true );
+	wp_enqueue_script( 'algarve-directory', get_theme_file_uri( 'directory.js' ), array( 'algarve-directory-rules', 'wp-i18n' ), '1.3', true );
+	wp_set_script_translations( 'algarve-directory', 'algarve-surf-schools', get_theme_file_path( 'languages' ) );
 } );
 add_shortcode( 'algarve_surf_filters', function () {
 	ob_start();

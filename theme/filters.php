@@ -13,13 +13,21 @@
 		<?php endforeach; ?>
 	</div>
 	<div class="filter-side">
-		<span class="result-count" role="status" aria-live="polite"
-			data-singular="<?php esc_attr_e( '%d school', 'algarve-surf-schools' ); ?>"
-			data-plural="<?php esc_attr_e( '%d schools', 'algarve-surf-schools' ); ?>"></span>
+		<span class="result-count" role="status" aria-live="polite"></span>
 		<label class="area-select"><span class="sr-only"><?php esc_html_e( 'Filter schools by area', 'algarve-surf-schools' ); ?></span>
 			<select><option value="all"><?php esc_html_e( 'All areas', 'algarve-surf-schools' ); ?></option>
-				<?php foreach ( array( 'Aljezur', 'Carrapateira', 'Lagos', 'Portimão', 'Raposeira', 'Sagres' ) as $area ) : ?>
-					<option value="<?php echo esc_attr( sanitize_title( $area ) ); ?>"><?php echo esc_html( $area ); ?></option>
+				<?php
+				$areas = array(
+					'aljezur'      => _x( 'Aljezur', 'Algarve place name', 'algarve-surf-schools' ),
+					'carrapateira' => _x( 'Carrapateira', 'Algarve place name', 'algarve-surf-schools' ),
+					'lagos'        => _x( 'Lagos', 'Algarve place name', 'algarve-surf-schools' ),
+					'portimao'     => _x( 'Portimão', 'Algarve place name', 'algarve-surf-schools' ),
+					'raposeira'    => _x( 'Raposeira', 'Algarve place name', 'algarve-surf-schools' ),
+					'sagres'       => _x( 'Sagres', 'Algarve place name', 'algarve-surf-schools' ),
+				);
+				foreach ( $areas as $value => $label ) :
+					?>
+					<option value="<?php echo esc_attr( $value ); ?>"><?php echo esc_html( $label ); ?></option>
 				<?php endforeach; ?>
 			</select>
 		</label>

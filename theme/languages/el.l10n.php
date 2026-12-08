@@ -1,28 +1,2 @@
 <?php
-return array(
-	'language' => 'el',
-	'messages' => array(
-		'Skip to content'                    => 'Μετάβαση στο περιεχόμενο',
-		'Algarve Surf Schools home'          => 'Σχολές σερφ στο Αλγκάρβε, αρχική σελίδα',
-		'Algarve'                            => 'Αλγκάρβε',
-		'Surf Schools'                       => 'Σχολές σερφ',
-		'Main navigation'                    => 'Κύρια πλοήγηση',
-		'School directory'                   => 'Κατάλογος σχολών',
-		'Surf levels'                        => 'Επίπεδα σερφ',
-		'Book a class'                       => 'Κλείσε μάθημα',
-		'Algarve Surf Schools'               => 'Σχολές σερφ στο Αλγκάρβε',
-		'Back to top'                        => 'Επιστροφή στην κορυφή',
-		'Photography credits'                => 'Συντελεστές φωτογραφιών',
-		'Algarve photographs on Unsplash by' => 'Φωτογραφίες του Αλγκάρβε στο Unsplash από',
-		'and'                                => 'και',
-		'Filter schools by surf level'       => 'Φίλτρο σχολών ανά επίπεδο σερφ',
-		'All levels'                         => 'Όλα τα επίπεδα',
-		'Beginner'                           => 'Αρχάριοι',
-		'Intermediate'                       => 'Μεσαίο επίπεδο',
-		'Advanced'                           => 'Προχωρημένοι',
-		'%d school'                          => '%d σχολή',
-		'%d schools'                         => '%d σχολές',
-		'Filter schools by area'             => 'Φίλτρο σχολών ανά περιοχή',
-		'All areas'                          => 'Όλες οι περιοχές',
-	),
-);
+return ['domain'=>NULL,'plural-forms'=>'nplurals=2; plural=(n != 1);','language'=>'el','project-id-version'=>'Algarve Surf Schools 1.0','pot-creation-date'=>'2026-12-08T19:45:15+00:00','po-revision-date'=>'2026-12-08T19:45:15+00:00','messages'=>['Skip to content'=>'Μετάβαση στο περιεχόμενο','Algarve Surf Schools home'=>'Σχολές σερφ στο Αλγκάρβε, αρχική σελίδα','Algarve %1$sSurf Schools%2$s'=>'Αλγκάρβε %1$sΣχολές σερφ%2$s','Main navigation'=>'Κύρια πλοήγηση','School directory'=>'Κατάλογος σχολών','Surf levels'=>'Επίπεδα σερφ','Book a class'=>'Κλείσε μάθημα','Algarve Surf Schools'=>'Σχολές σερφ στο Αλγκάρβε','Back to top'=>'Επιστροφή στην κορυφή','Photography credits'=>'Συντελεστές φωτογραφιών','Algarve photographs on Unsplash by %1$s (%2$s), %3$s, %4$s, %5$s, %6$s and %7$s.'=>'Φωτογραφίες του Αλγκάρβε στο Unsplash από %1$s (%2$s), %3$s, %4$s, %5$s, %6$s και %7$s.','Filter schools by surf level'=>'Φίλτρο σχολών ανά επίπεδο σερφ','All levels'=>'Όλα τα επίπεδα','Beginner'=>'Αρχάριοι','Intermediate'=>'Μεσαίο επίπεδο','Advanced'=>'Προχωρημένοι','%s school'=>'%s σχολή' . "\0" . '%s σχολές','Filter schools by area'=>'Φίλτρο σχολών ανά περιοχή','All areas'=>'Όλες οι περιοχές','A coastal field guide to surf lessons in southern Portugal.'=>'Οδηγός για μαθήματα σερφ στις ακτές της νότιας Πορτογαλίας.']];
