@@ -8,10 +8,10 @@
 </head>
 <body <?php body_class(); ?>>
 <?php wp_body_open(); ?>
-<a class="skip" href="#main">Skip to content</a>
+<a class="skip" href="#main"><?php esc_html_e( 'Skip to content', 'algarve-surf-schools' ); ?></a>
 <header class="masthead" id="top"><div class="shell mast-inner">
-<a class="brand" href="<?php echo esc_url( home_url( '/' ) ); ?>" aria-label="Algarve Surf Schools home">
+<a class="brand" href="<?php echo esc_url( home_url( '/' ) ); ?>" aria-label="<?php esc_attr_e( 'Algarve Surf Schools home', 'algarve-surf-schools' ); ?>">
 <span class="brand-icon" aria-hidden="true"><i></i><b></b></span>
-<span class="wordmark">Algarve<span>Surf Schools</span></span></a>
-<nav aria-label="Main navigation"><a href="#schools">School directory</a><a href="#levels">Surf levels</a></nav>
-<a href="#schools" class="head-book">Book a class <span aria-hidden="true">↓</span></a></div></header>
+<span class="wordmark"><?php esc_html_e( 'Algarve', 'algarve-surf-schools' ); ?><span><?php esc_html_e( 'Surf Schools', 'algarve-surf-schools' ); ?></span></span></a>
+<nav aria-label="<?php esc_attr_e( 'Main navigation', 'algarve-surf-schools' ); ?>"><a href="#schools"><?php esc_html_e( 'School directory', 'algarve-surf-schools' ); ?></a><a href="#levels"><?php esc_html_e( 'Surf levels', 'algarve-surf-schools' ); ?></a></nav>
+<a href="#schools" class="head-book"><?php esc_html_e( 'Book a class', 'algarve-surf-schools' ); ?> <span aria-hidden="true">↓</span></a></div></header>

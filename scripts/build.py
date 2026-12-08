@@ -1,11 +1,22 @@
-"""Bundle the theme and homepage for WordPress Playground using only Python 3."""
+"""Build the English and Greek WordPress Playground bundles."""
 from argparse import ArgumentParser
 from io import BytesIO
 from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 ROOT = Path(__file__).resolve().parents[1]
-OUTPUT = Path("dist/algarve-surf-schools.zip")
+LOCALES = {
+    "en": (
+        Path("blueprint.json"),
+        Path("content/home.html"),
+        Path("dist/algarve-surf-schools.zip"),
+    ),
+    "el": (
+        Path("blueprint-el.json"),
+        Path("content/home-el.html"),
+        Path("dist/algarve-surf-schools-el.zip"),
+    ),
+}
 
 
 def add_file(archive, name, data):
@@ -16,7 +27,9 @@ def add_file(archive, name, data):
     archive.writestr(entry, data)
 
 
-def build(output=OUTPUT):
+def build(output=None, locale="en"):
+    blueprint, homepage, default_output = LOCALES[locale]
+    output = output or default_output
     theme = ROOT / "theme"
     theme_zip = BytesIO()
     with ZipFile(theme_zip, "w") as archive:
@@ -28,13 +41,24 @@ def build(output=OUTPUT):
     output_path = ROOT / output
     output_path.parent.mkdir(parents=True, exist_ok=True)
     with ZipFile(output_path, "w") as archive:
-        for name in ("blueprint.json", "content/home.html"):
-            add_file(archive, name, (ROOT / name).read_bytes())
+        add_file(archive, "blueprint.json", (ROOT / blueprint).read_bytes())
+        add_file(archive, homepage.as_posix(), (ROOT / homepage).read_bytes())
+        add_file(archive, "install-home.php", (ROOT / "blueprints/install-home.php").read_bytes())
         add_file(archive, "algarve-theme.zip", theme_zip.getvalue())
     print(output)
 
 
 if __name__ == "__main__":
     parser = ArgumentParser(description=__doc__)
-    parser.add_argument("--output", type=Path, default=OUTPUT)
-    build(parser.parse_args().output)
+    parser.add_argument("--locale", choices=LOCALES, help="Build one language instead of both.")
+    parser.add_argument(
+        "--output",
+        type=Path,
+        help="Set the output path for one bundle. Defaults to English without --locale.",
+    )
+    args = parser.parse_args()
+    if args.locale or args.output:
+        build(args.output, args.locale or "en")
+    else:
+        for locale in LOCALES:
+            build(locale=locale)
