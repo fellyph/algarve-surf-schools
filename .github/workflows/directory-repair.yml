@@ -1,0 +1,170 @@
+name: Repair a reproducible directory failure
+
+on:
+  workflow_call:
+    inputs:
+      signature:
+        type: string
+        required: true
+      stage:
+        type: string
+        required: true
+      wp:
+        type: string
+        required: true
+    secrets:
+      OPENAI_API_KEY:
+        required: true
+
+concurrency:
+  group: directory-repair-${{ inputs.signature }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+env:
+  DIRECTORY_TEST_WP_VERSION: ${{ inputs.wp }}
+  REPAIR_BRANCH: codex/repair-${{ inputs.signature }}
+
+jobs:
+  reproduce:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      pull-requests: read
+    outputs:
+      repeated: ${{ steps.retry.outputs.signature == inputs.signature }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Check for an open repair or a newer main
+        id: eligibility
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          existing=$(gh pr list --state open --base main --head "$REPAIR_BRANCH" --json url --jq '.[0].url // empty')
+          if [[ -n "$existing" ]]; then
+            echo "Existing repair: $existing" >> "$GITHUB_STEP_SUMMARY"
+          elif [[ "$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)" == "$GITHUB_SHA" ]]; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "A newer main revision is available." >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - if: steps.eligibility.outputs.run == 'true'
+        uses: ./.github/actions/directory-environment
+      - name: Repeat the failing check
+        if: steps.eligibility.outputs.run == 'true'
+        id: retry
+        continue-on-error: true
+        env:
+          STAGE: ${{ inputs.stage }}
+        run: python3 scripts/repair/check.py "$STAGE" repair-results/reproduced
+      - name: Capture the Sagres browser state for an area-transition counterexample
+        if: steps.retry.outputs.signature == inputs.signature && inputs.stage == 'proof'
+        env:
+          REPAIR_EVIDENCE: ${{ github.workspace }}/repair-results/reproduced
+        run: |
+          if grep -Fq '"area transition"' "$REPAIR_EVIDENCE/failure.json"; then
+            npm run test:e2e -- directory-repair || echo "See browser evidence alongside the original proof."
+          fi
+      - if: "!cancelled() && steps.eligibility.outputs.run == 'true'"
+        uses: actions/upload-artifact@v7
+        with:
+          name: reproduced-${{ github.run_attempt }}
+          path: repair-results/reproduced/
+      - if: steps.eligibility.outputs.run == 'true' && steps.retry.outputs.signature != inputs.signature
+        run: echo "The same assertion did not fail twice. See the reproduction artifact." >> "$GITHUB_STEP_SUMMARY"
+
+  propose:
+    needs: reproduce
+    if: needs.reproduce.outputs.repeated == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v8
+        with:
+          name: reproduced-${{ github.run_attempt }}
+          path: evidence
+      - run: python3 scripts/repair/candidate.py prompt evidence/check.log > "$RUNNER_TEMP/prompt.txt"
+      - uses: openai/codex-action@7c536bb5d85a1862fb9196883f1e73ac7f857114 # v1
+        with:
+          openai-api-key: ${{ secrets.OPENAI_API_KEY }}
+          permission-profile: ':read-only'
+          prompt-file: ${{ runner.temp }}/prompt.txt
+          output-schema-file: scripts/repair/proposal.schema.json
+          output-file: ${{ runner.temp }}/proposal.json
+      - uses: actions/upload-artifact@v7
+        with:
+          name: proposal-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/proposal.json
+          if-no-files-found: error
+
+  validate:
+    needs: propose
+    runs-on: ubuntu-24.04
+    timeout-minutes: 22
+    outputs:
+      tree: ${{ steps.bundle.outputs.tree }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v8
+        with:
+          name: proposal-${{ github.run_attempt }}
+          path: ${{ runner.temp }}
+      - uses: ./.github/actions/directory-environment
+      - name: Apply only permitted directory edits
+        run: python3 scripts/repair/candidate.py apply "$RUNNER_TEMP/proposal.json"
+      - name: Verify the fix, then the full suite
+        env:
+          STAGE: ${{ inputs.stage }}
+        run: |
+          python3 scripts/repair/check.py "$STAGE" repair-results/fixed
+          python3 scripts/repair/check.py all repair-results/verified
+      - name: Rebuild both bundles and record the verified tree
+        id: bundle
+        run: |
+          python3 scripts/build.py
+          git add -u
+          echo "tree=$(git write-tree)" >> "$GITHUB_OUTPUT"
+      - if: "!cancelled()"
+        uses: actions/upload-artifact@v7
+        with:
+          name: validation-${{ github.run_attempt }}
+          path: repair-results/
+          if-no-files-found: ignore
+
+  publish:
+    needs: validate
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      pull-requests: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v8
+        with:
+          name: proposal-${{ github.run_attempt }}
+          path: ${{ runner.temp }}
+      - uses: actions/download-artifact@v8
+        with:
+          name: reproduced-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/reproduced
+      - name: Reconstruct the verified tree and open a draft
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERIFIED_TREE: ${{ needs.validate.outputs.tree }}
+          STAGE: ${{ inputs.stage }}
+        run: bash scripts/repair/publish.sh
