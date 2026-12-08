@@ -1,0 +1,28 @@
+<?php
+return array(
+	'language' => 'el',
+	'messages' => array(
+		'Skip to content'                    => 'Μετάβαση στο περιεχόμενο',
+		'Algarve Surf Schools home'          => 'Σχολές σερφ στο Αλγκάρβε, αρχική σελίδα',
+		'Algarve'                            => 'Αλγκάρβε',
+		'Surf Schools'                       => 'Σχολές σερφ',
+		'Main navigation'                    => 'Κύρια πλοήγηση',
+		'School directory'                   => 'Κατάλογος σχολών',
+		'Surf levels'                        => 'Επίπεδα σερφ',
+		'Book a class'                       => 'Κλείσε μάθημα',
+		'Algarve Surf Schools'               => 'Σχολές σερφ στο Αλγκάρβε',
+		'Back to top'                        => 'Επιστροφή στην κορυφή',
+		'Photography credits'                => 'Συντελεστές φωτογραφιών',
+		'Algarve photographs on Unsplash by' => 'Φωτογραφίες του Αλγκάρβε στο Unsplash από',
+		'and'                                => 'και',
+		'Filter schools by surf level'       => 'Φίλτρο σχολών ανά επίπεδο σερφ',
+		'All levels'                         => 'Όλα τα επίπεδα',
+		'Beginner'                           => 'Αρχάριοι',
+		'Intermediate'                       => 'Μεσαίο επίπεδο',
+		'Advanced'                           => 'Προχωρημένοι',
+		'%d school'                          => '%d σχολή',
+		'%d schools'                         => '%d σχολές',
+		'Filter schools by area'             => 'Φίλτρο σχολών ανά περιοχή',
+		'All areas'                          => 'Όλες οι περιοχές',
+	),
+);

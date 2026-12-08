@@ -31,7 +31,8 @@
     for (const button of buttons) {
       button.setAttribute('aria-pressed', String(button.dataset.level === state.level));
     }
-    count.textContent = visible + (visible === 1 ? ' school' : ' schools');
+    const countFormat = visible === 1 ? count.dataset.singular : count.dataset.plural;
+    count.textContent = countFormat.replace('%d', visible);
     empty.hidden = visible !== 0;
   }
   for (const button of buttons) {

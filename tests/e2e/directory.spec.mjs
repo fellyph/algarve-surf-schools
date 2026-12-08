@@ -12,6 +12,7 @@ test.beforeEach(async ({ context, page, baseURL }) => {
 test('opens a school booking page from the homepage', async ({ page }) => {
   const main = page.getByRole('main');
 
+  await expect(page.locator('html')).toHaveAttribute('lang', 'en-US');
   await expect(main.getByRole('heading', { level: 1, name: /Find your wave/ })).toBeVisible();
   await page.getByRole('banner').getByRole('link', { name: 'Book a class' }).click();
   await expect(page).toHaveURL(/#schools$/);

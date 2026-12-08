@@ -1,14 +1,17 @@
 # Algarve Surf Schools
 
-[**Open in WordPress Playground →**](https://playground.wordpress.net/?blueprint-url=https%3A%2F%2Fraw.githubusercontent.com%2Ffellyph%2Falgarve-surf-schools%2Fmain%2Fdist%2Falgarve-surf-schools.zip)
+[Open the English site in WordPress Playground](https://playground.wordpress.net/?blueprint-url=https%3A%2F%2Fraw.githubusercontent.com%2Ffellyph%2Falgarve-surf-schools%2Fmain%2Fdist%2Falgarve-surf-schools.zip)
 
-Explore six surf schools across the Algarve. Filter by area and surf level, then book a class directly with the school. The link opens a fresh WordPress site in your browser with the directory set as its homepage.
+[Άνοιγμα στα ελληνικά στο WordPress Playground](https://playground.wordpress.net/?blueprint-url=https%3A%2F%2Fraw.githubusercontent.com%2Ffellyph%2Falgarve-surf-schools%2Fmain%2Fdist%2Falgarve-surf-schools-el.zip)
+
+Explore six surf schools across the Algarve. Filter by area and surf level, then book a class directly with the school. Each link opens a fresh WordPress site in the selected language.
 
 ## Edit the directory
 
-- Edit the listings, lesson descriptions, and booking links in [the homepage blocks](content/home.html).
+- Edit the listings, lesson descriptions, and booking links in the [English homepage](content/home.html) and the [Greek homepage](content/home-el.html).
 - Edit the layout, filters, fonts, and photos in [the WordPress theme](theme/). Photo credits appear in the site footer. Font licenses are included alongside the font files.
-- The [Blueprint](blueprint.json) installs the theme and creates the homepage. You can also edit the page in the block editor in your own Playground session.
+- Edit the Greek navigation, filter, and footer strings in the [theme translations](theme/languages/el.l10n.php).
+- The [English Blueprint](blueprint.json) and the [Greek Blueprint](blueprint-el.json) install the shared theme and create the homepage. You can also edit the page in the block editor in your own Playground session.
 
 ## Rebuild the preview
 
@@ -18,13 +21,15 @@ From the repository root, run the following command using Python 3.
 python3 scripts/build.py
 ```
 
-Commit the updated source and [Playground bundle](dist/algarve-surf-schools.zip) together. The preview link reads the bundle from the `main` branch.
+Commit the updated source and the rebuilt ZIP files in [`dist/`](dist/). The preview links load the bundles from the `main` branch.
 
-To open the same bundle locally with the Playground CLI, run the following command from the repository root.
+To open the Greek bundle locally from the repository root, run the following command.
 
 ```sh
-npx @wp-playground/cli@latest server --blueprint=dist/algarve-surf-schools.zip
+npx @wp-playground/cli@latest server --blueprint=dist/algarve-surf-schools-el.zip
 ```
+
+For English, use `dist/algarve-surf-schools.zip` in the same command.
 
 ## Verify the directory
 
@@ -49,7 +54,7 @@ Run `npm run test:php` to run PHPUnit inside Playground. The [PHP tests](tests/p
 
 ### Check the browser behavior
 
-Run `npm run test:e2e` to build a fresh bundle and start a disposable Playground server on port 9410. Chromium checks navigation, the filters, and the booking and website links. The tests intercept external pages so they can check the destinations without submitting a booking or contacting a school.
+Run `npm run test:e2e` to build fresh bundles and start disposable Playground servers on port 9410 for English and port 9411 for Greek. Chromium checks navigation, filters, and booking links in both languages. The tests intercept external pages so they can check the destinations without submitting a booking or contacting a school.
 
 To run just the [filter specification](tests/e2e/directory-verification.spec.mjs), use the same setup as the end-to-end tests.
 
@@ -61,7 +66,7 @@ Playwright checks the initial page and all 28 filter states for the current cata
 
 ### Compare the directory screenshots
 
-Run `npm run test:e2e -- directory-visual` to compare the populated and empty directory at desktop and mobile widths. The reference screenshots are stored separately for Linux and macOS. GitHub Actions uses Ubuntu 24.04 for the Linux comparisons. When the design changes intentionally, regenerate the references in the matching environment and review the image diffs before committing them.
+Run `npm run test:e2e -- directory-visual` to compare the populated and empty English directory at desktop and mobile widths. The reference screenshots are stored separately for Linux and macOS. GitHub Actions uses Ubuntu 24.04 for the Linux comparisons. When the design changes intentionally, regenerate the references in the matching environment and review the image diffs before committing them.
 
 ```sh
 npm run test:e2e -- directory-visual --update-snapshots
