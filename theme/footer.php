@@ -1,3 +1,8 @@
+<?php
+if ( is_front_page() ) {
+	get_template_part( 'newsletter-form' );
+}
+?>
 <footer class="site-footer"><div class="shell">
 <div class="footer-row"><a href="#top" class="foot-brand"><?php esc_html_e( 'Algarve Surf Schools', 'algarve-surf-schools' ); ?></a><a href="#top"><?php esc_html_e( 'Back to top', 'algarve-surf-schools' ); ?> <span aria-hidden="true">↑</span></a></div>
 <details class="credits"><summary><?php esc_html_e( 'Photography credits', 'algarve-surf-schools' ); ?></summary><p><?php
