@@ -44,20 +44,20 @@ msgstr "Κλείσε μάθημα"
 
 #. Theme Name of the theme
 #: style.css
-#: footer.php:2
+#: footer.php:7
 msgid "Algarve Surf Schools"
 msgstr "Σχολές σερφ στο Αλγκάρβε"
 
-#: footer.php:2
+#: footer.php:7
 msgid "Back to top"
 msgstr "Επιστροφή στην κορυφή"
 
-#: footer.php:3
+#: footer.php:8
 msgid "Photography credits"
 msgstr "Συντελεστές φωτογραφιών"
 
 #. translators: Links to photos by %1$s: Bernd Dittrich, %2$s: Bernd Dittrich (Sagres), %3$s: Tino Rischawy, %4$s: Cassia Tofano, %5$s: Pier, %6$s: Daniel J. Schwarz, %7$s: Tanya Chuvpylova.
-#: footer.php:6
+#: footer.php:11
 #, php-format
 msgid "Algarve photographs on Unsplash by %1$s (%2$s), %3$s, %4$s, %5$s, %6$s and %7$s."
 msgstr "Φωτογραφίες του Αλγκάρβε στο Unsplash από %1$s (%2$s), %3$s, %4$s, %5$s, %6$s και %7$s."
@@ -129,7 +129,97 @@ msgid "Raposeira"
 msgstr ""
 
 #: filters.php:26
-#: footer.php:8
+#: footer.php:13
 msgctxt "Algarve place name"
 msgid "Sagres"
 msgstr ""
+
+#: newsletter-form.php:10
+msgid "Check your inbox for a confirmation link."
+msgstr "Ελέγξτε τα εισερχόμενά σας για τον σύνδεσμο επιβεβαίωσης."
+
+#: newsletter-form.php:11
+msgid "You’re subscribed to the Algarve Surf Schools newsletter."
+msgstr "Η εγγραφή σας στο ενημερωτικό δελτίο των σχολών σερφ στο Αλγκάρβε επιβεβαιώθηκε."
+
+#: newsletter-form.php:12
+msgid "You’ve been unsubscribed."
+msgstr "Η εγγραφή σας ακυρώθηκε."
+
+#: newsletter-form.php:13
+msgid "Enter a valid email address."
+msgstr "Πληκτρολογήστε μια έγκυρη διεύθυνση email."
+
+#: newsletter-form.php:14
+msgid "This link is invalid or has expired. Enter your email to request a new link."
+msgstr "Ο σύνδεσμος δεν είναι έγκυρος ή έχει λήξει. Πληκτρολογήστε το email σας για να ζητήσετε νέο σύνδεσμο."
+
+#: newsletter-form.php:15
+msgid "We couldn’t complete your request. Please try again."
+msgstr "Δεν μπορέσαμε να ολοκληρώσουμε το αίτημά σας. Δοκιμάστε ξανά."
+
+#: newsletter-form.php:21
+msgid "Algarve surf updates"
+msgstr "Νέα για το σερφ στο Αλγκάρβε"
+
+#: newsletter-form.php:22
+msgid "Get new surf-school listings and tips for planning your next surf trip."
+msgstr "Μάθετε ποιες σχολές σερφ προστέθηκαν στον κατάλογο και βρείτε συμβουλές για το επόμενο ταξίδι σας."
+
+#: newsletter-form.php:36
+msgid "Confirm subscription"
+msgstr "Επιβεβαίωση εγγραφής"
+
+#: newsletter-form.php:38
+msgid "Unsubscribe"
+msgstr "Κατάργηση εγγραφής"
+
+#: newsletter-form.php:43
+#: newsletter.php:184
+msgid "Email address"
+msgstr "Διεύθυνση email"
+
+#: newsletter-form.php:46
+msgid "Subscribe"
+msgstr "Εγγραφή"
+
+#: newsletter-form.php:48
+msgid "Confirm by email. Unsubscribe at any time."
+msgstr "Επιβεβαιώστε την εγγραφή σας μέσω email. Μπορείτε να την ακυρώσετε ανά πάσα στιγμή."
+
+#: newsletter.php:91
+msgid "Confirm your Algarve Surf Schools newsletter subscription"
+msgstr "Επιβεβαιώστε την εγγραφή σας στο ενημερωτικό δελτίο για το σερφ στο Αλγκάρβε"
+
+#. translators: %1$s: confirmation URL. %2$s: unsubscribe URL.
+#: newsletter.php:94
+#, php-format
+msgid ""
+"Confirm your subscription to get surf updates from Algarve Surf Schools. This confirmation link expires in 48 hours.\n"
+"\n"
+"%1$s\n"
+"\n"
+"You can ignore this email if you didn’t sign up. To cancel your request or unsubscribe later, use this link:\n"
+"\n"
+"%2$s"
+msgstr ""
+"Επιβεβαιώστε την εγγραφή σας για να λαμβάνετε νέα για το σερφ στο Αλγκάρβε. Ο σύνδεσμος επιβεβαίωσης λήγει σε 48 ώρες.\n"
+"\n"
+"%1$s\n"
+"\n"
+"Αν δεν ζητήσατε εσείς την εγγραφή, αγνοήστε αυτό το email. Για να ακυρώσετε το αίτημά σας ή να καταργήσετε την εγγραφή αργότερα, χρησιμοποιήστε αυτόν τον σύνδεσμο:\n"
+"\n"
+"%2$s"
+
+#: newsletter.php:157
+#: newsletter.php:180
+msgid "Newsletter subscribers"
+msgstr "Συνδρομητές ενημερωτικού δελτίου"
+
+#: newsletter.php:185
+msgid "Confirmed on"
+msgstr "Ημερομηνία επιβεβαίωσης"
+
+#: newsletter.php:198
+msgid "No confirmed subscribers yet."
+msgstr "Δεν υπάρχουν ακόμη επιβεβαιωμένοι συνδρομητές."

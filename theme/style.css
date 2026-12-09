@@ -1,7 +1,7 @@
 /*
 Theme Name: Algarve Surf Schools
 Description: A coastal field guide to surf lessons in southern Portugal.
-Version: 1.0
+Version: 1.1
 Text Domain: algarve-surf-schools
 Domain Path: /languages
 */
@@ -99,6 +99,49 @@ button,a,select,summary{-webkit-tap-highlight-color:transparent}
 .level-list h3{font-size:26px;letter-spacing:-.03em}
 .level-list p{margin:9px 0 10px;max-width:39ch;color:var(--muted);font-size:15px}
 .level-list a{font-size:14px;font-weight:650}
+.newsletter{
+  background:#e8eddf;
+  border-bottom:1px solid var(--line);
+  padding-block:clamp(34px,5vw,65px);
+}
+.newsletter-inner{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));
+  align-items:center;
+  gap:clamp(22px,4vw,55px);
+}
+.newsletter h2{
+  font-size:clamp(34px,4vw,55px);
+  letter-spacing:-.04em;
+}
+.newsletter-copy p{margin-top:10px;color:var(--muted)}
+.newsletter-form{width:100%;max-width:510px}
+.newsletter-form label{display:block;font-weight:700;margin-bottom:6px}
+.newsletter-fields{display:flex;flex-wrap:wrap;gap:8px}
+.newsletter-fields input{
+  flex:1 1 190px;
+  min-width:0;
+  min-height:46px;
+  border:1px solid #71857a;
+  border-radius:6px;
+  background:#fffcf5;
+  color:var(--ink);
+  font:inherit;
+  padding:8px 12px;
+}
+.newsletter-form button{
+  min-height:46px;
+  border:0;
+  border-radius:6px;
+  padding:8px 18px;
+  background:var(--ink);
+  color:#fff7e6;
+  font-weight:700;
+  cursor:pointer;
+}
+.newsletter-form button:hover{background:var(--sea)}
+.newsletter-note{margin-top:9px;color:var(--muted);font-size:14px}
+.newsletter-message{margin-bottom:12px;font-weight:700}
 .site-footer{background:var(--ink);color:#fff7e6;padding:25px 0}
 .footer-row{display:flex;justify-content:space-between;align-items:center;gap:24px}
 .foot-brand{font:24px var(--serif);letter-spacing:-.035em}

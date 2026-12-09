@@ -1,7 +1,7 @@
 # Translation template for Algarve Surf Schools.
 msgid ""
 msgstr ""
-"Project-Id-Version: Algarve Surf Schools 1.0\n"
+"Project-Id-Version: Algarve Surf Schools 1.1\n"
 "Report-Msgid-Bugs-To: https://github.com/fellyph/algarve-surf-schools/issues\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -15,7 +15,7 @@ msgstr ""
 
 #. Theme Name of the theme
 #: style.css
-#: footer.php:2
+#: footer.php:7
 msgid "Algarve Surf Schools"
 msgstr ""
 
@@ -78,21 +78,21 @@ msgid "Raposeira"
 msgstr ""
 
 #: filters.php:26
-#: footer.php:8
+#: footer.php:13
 msgctxt "Algarve place name"
 msgid "Sagres"
 msgstr ""
 
-#: footer.php:2
+#: footer.php:7
 msgid "Back to top"
 msgstr ""
 
-#: footer.php:3
+#: footer.php:8
 msgid "Photography credits"
 msgstr ""
 
 #. translators: Links to photos by %1$s: Bernd Dittrich, %2$s: Bernd Dittrich (Sagres), %3$s: Tino Rischawy, %4$s: Cassia Tofano, %5$s: Pier, %6$s: Daniel J. Schwarz, %7$s: Tanya Chuvpylova.
-#: footer.php:6
+#: footer.php:11
 #, php-format
 msgid "Algarve photographs on Unsplash by %1$s (%2$s), %3$s, %4$s, %5$s, %6$s and %7$s."
 msgstr ""
@@ -125,6 +125,89 @@ msgstr ""
 
 #: header.php:20
 msgid "Book a class"
+msgstr ""
+
+#: newsletter-form.php:10
+msgid "Check your inbox for a confirmation link."
+msgstr ""
+
+#: newsletter-form.php:11
+msgid "You’re subscribed to the Algarve Surf Schools newsletter."
+msgstr ""
+
+#: newsletter-form.php:12
+msgid "You’ve been unsubscribed."
+msgstr ""
+
+#: newsletter-form.php:13
+msgid "Enter a valid email address."
+msgstr ""
+
+#: newsletter-form.php:14
+msgid "This link is invalid or has expired. Enter your email to request a new link."
+msgstr ""
+
+#: newsletter-form.php:15
+msgid "We couldn’t complete your request. Please try again."
+msgstr ""
+
+#: newsletter-form.php:21
+msgid "Algarve surf updates"
+msgstr ""
+
+#: newsletter-form.php:22
+msgid "Get new surf-school listings and tips for planning your next surf trip."
+msgstr ""
+
+#: newsletter-form.php:36
+msgid "Confirm subscription"
+msgstr ""
+
+#: newsletter-form.php:38
+msgid "Unsubscribe"
+msgstr ""
+
+#: newsletter-form.php:43
+#: newsletter.php:184
+msgid "Email address"
+msgstr ""
+
+#: newsletter-form.php:46
+msgid "Subscribe"
+msgstr ""
+
+#: newsletter-form.php:48
+msgid "Confirm by email. Unsubscribe at any time."
+msgstr ""
+
+#: newsletter.php:91
+msgid "Confirm your Algarve Surf Schools newsletter subscription"
+msgstr ""
+
+#. translators: %1$s: confirmation URL. %2$s: unsubscribe URL.
+#: newsletter.php:94
+#, php-format
+msgid ""
+"Confirm your subscription to get surf updates from Algarve Surf Schools. This confirmation link expires in 48 hours.\n"
+"\n"
+"%1$s\n"
+"\n"
+"You can ignore this email if you didn’t sign up. To cancel your request or unsubscribe later, use this link:\n"
+"\n"
+"%2$s"
+msgstr ""
+
+#: newsletter.php:157
+#: newsletter.php:180
+msgid "Newsletter subscribers"
+msgstr ""
+
+#: newsletter.php:185
+msgid "Confirmed on"
+msgstr ""
+
+#: newsletter.php:198
+msgid "No confirmed subscribers yet."
 msgstr ""
 
 #. translators: %s: Number of visible schools.
